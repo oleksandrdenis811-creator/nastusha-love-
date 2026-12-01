@@ -1,0 +1,530 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для Настюші ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #100817;
+    color: white;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    padding: 25px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.page.active {
+    display: flex;
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+h1 {
+    color: #f5b8ed;
+    font-size: clamp(32px, 7vw, 55px);
+    text-shadow: 0 0 25px #d34cff;
+    margin-bottom: 25px;
+}
+
+p {
+    color: #ead8f2;
+    font-size: 19px;
+    line-height: 1.8;
+    max-width: 650px;
+}
+
+input {
+    width: min(320px, 90%);
+    padding: 16px;
+    margin: 25px 0 15px;
+    border: 2px solid #d36aff;
+    border-radius: 15px;
+    background: #25152f;
+    color: white;
+    text-align: center;
+    font-size: 19px;
+    outline: none;
+}
+
+input:focus {
+    box-shadow: 0 0 20px #c44aff;
+}
+
+button {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #9c39d5, #ef65b8);
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #b94aff;
+    transition: .3s;
+    margin-top: 15px;
+}
+
+button:hover {
+    transform: scale(1.06);
+}
+
+#error {
+    color: #ff9bcf;
+    margin-top: 15px;
+}
+
+#photoCanvas {
+    width: min(82vw, 360px);
+    max-height: 55vh;
+    height: auto;
+    border-radius: 18px;
+    box-shadow: 0 0 35px #d34cff;
+    display: block;
+}
+
+#loveText {
+    opacity: 0;
+    margin: 25px 0;
+    transition: opacity 1.5s;
+}
+
+#loveText.show {
+    opacity: 1;
+}
+
+#nextButton {
+    display: none;
+}
+
+#nextButton.show {
+    display: inline-block;
+    animation: fadeIn 1s;
+}
+
+.thanks {
+    max-width: 750px;
+    color: #f1d9f1;
+    font-size: 20px;
+    line-height: 2;
+}
+
+.finalHeart {
+    font-size: 90px;
+    animation: pulse 1.5s infinite;
+    filter: drop-shadow(0 0 25px #e45bff);
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.2); }
+}
+
+/* Сердечка на фоні */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #e47bff;
+    opacity: .4;
+    pointer-events: none;
+    animation: floatUp linear forwards;
+    z-index: 0;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Контент поверх анімацій */
+
+.page > * {
+    position: relative;
+    z-index: 1;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ПЕРША СТОРІНКА -->
+
+<section class="page active" id="page1">
+
+    <h1>Моя любов, це для тебе ❤️</h1>
+
+    <p>
+        Я підготував для тебе дещо особливе.
+        Але спочатку відгадай одне маленьке слово...
+    </p>
+
+    <input
+        type="text"
+        id="answer"
+        placeholder="Введи відповідь..."
+        autocomplete="off"
+    >
+
+    <button onclick="checkAnswer()">
+        Відкрити ❤️
+    </button>
+
+    <p id="error"></p>
+
+</section>
+
+
+<!-- ДРУГА СТОРІНКА -->
+
+<section class="page" id="page2">
+
+    <h1>Це для тебе, Настюша ❤️</h1>
+
+    <canvas id="photoCanvas"></canvas>
+
+    <h1 id="loveText">
+        Я тебе люблю ❤️
+    </h1>
+
+    <button id="nextButton" onclick="goToPage(3)">
+        Дивитися далі →
+    </button>
+
+</section>
+
+
+<!-- ТРЕТЯ СТОРІНКА -->
+
+<section class="page" id="page3">
+
+    <h1>Моя Настюша 💜</h1>
+
+    <div class="thanks">
+
+        Хочу сказати тобі декілька важливих слів.
+
+        За ці 11 днів ти встигла стати для мене
+        особливою людиною.
+
+        Я дуже радий, що ти з'явилася в моєму житті.
+        Дякую тобі за твою увагу, турботу,
+        твої слова та кожну приємну мить.
+
+        Мені подобається проводити з тобою час,
+        спілкуватися з тобою та просто знати,
+        що ти є в моєму житті.
+
+        Я не знаю, що чекає нас попереду,
+        але хочу, щоб у нас було ще багато
+        щасливих моментів разом.
+
+        Дякую тобі за те, що ти саме така,
+        яка ти є.
+
+        Я дуже тебе ціную, Настюша. ❤️
+
+    </div>
+
+    <button onclick="goToPage(4)">
+        І ще дещо для тебе →
+    </button>
+
+</section>
+
+
+<!-- ЧЕТВЕРТА СТОРІНКА -->
+
+<section class="page" id="page4">
+
+    <div class="finalHeart">💜</div>
+
+    <h1>Настюша ❤️</h1>
+
+    <p>
+        Ти особлива людина для мене.
+
+        Дякую, що ти з'явилася в моєму житті.
+        Я дуже тебе ціную і хочу дарувати тобі
+        якомога більше щасливих моментів.
+    </p>
+
+    <br>
+
+    <h2 style="color:#f5b8ed; margin-top:25px;">
+        З любов'ю, від мене ❤️
+    </h2>
+
+</section>
+
+
+<script>
+
+// ПЕРЕХІД МІЖ СТОРІНКАМИ
+
+function goToPage(number) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById("page" + number)
+        .classList.add("active");
+
+    window.scrollTo(0, 0);
+}
+
+
+// ПЕРЕВІРКА СЛОВА
+
+function checkAnswer() {
+
+    const answer = document
+        .getElementById("answer")
+        .value
+        .trim()
+        .toLowerCase();
+
+    if (answer === "настюша") {
+
+        document.getElementById("error").textContent = "";
+
+        goToPage(2);
+
+        startPhotoAnimation();
+
+    } else {
+
+        document.getElementById("error").textContent =
+            "Не зовсім правильно, спробуй ще раз ❤️";
+
+    }
+}
+
+
+// АНІМАЦІЯ ФОТО З КВАДРАТИКІВ
+
+function startPhotoAnimation() {
+
+    const canvas = document.getElementById("photoCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const photo = new Image();
+
+    photo.src = "nastya.webp";
+
+    photo.onload = function() {
+
+        const width = 360;
+        const height = Math.round(
+            width * photo.naturalHeight / photo.naturalWidth
+        );
+
+        canvas.width = width;
+        canvas.height = height;
+
+        const tileSize = 15;
+
+        const columns = Math.ceil(width / tileSize);
+        const rows = Math.ceil(height / tileSize);
+
+        const tiles = [];
+
+        for (let y = 0; y < rows; y++) {
+
+            for (let x = 0; x < columns; x++) {
+
+                tiles.push({
+                    x: x * tileSize,
+                    y: y * tileSize,
+                    delay: Math.random() * 2200,
+                    offsetX: (Math.random() - 0.5) * 350,
+                    offsetY: (Math.random() - 0.5) * 450
+                });
+
+            }
+
+        }
+
+        // Перемішуємо квадратики
+
+        tiles.sort(() => Math.random() - 0.5);
+
+        const start = performance.now();
+        const duration = 1200;
+
+        function draw(now) {
+
+            ctx.clearRect(0, 0, width, height);
+
+            const elapsed = now - start;
+
+            tiles.forEach(tile => {
+
+                const progress = Math.max(
+                    0,
+                    Math.min(1, (elapsed - tile.delay) / duration)
+                );
+
+                // Плавний рух квадратиків
+
+                const ease = 1 - Math.pow(1 - progress, 3);
+
+                const currentX =
+                    tile.x + tile.offsetX * (1 - ease);
+
+                const currentY =
+                    tile.y + tile.offsetY * (1 - ease);
+
+                const sourceWidth = Math.min(
+                    tileSize,
+                    photo.naturalWidth -
+                    tile.x * photo.naturalWidth / width
+                );
+
+                const sourceHeight = Math.min(
+                    tileSize,
+                    height - tile.y
+                );
+
+                const sx = tile.x * photo.naturalWidth / width;
+                const sy = tile.y * photo.naturalHeight / height;
+
+                ctx.globalAlpha = progress;
+
+                ctx.drawImage(
+                    photo,
+                    sx,
+                    sy,
+                    sourceWidth * photo.naturalWidth / width,
+                    sourceHeight * photo.naturalHeight / height,
+                    currentX,
+                    currentY,
+                    tileSize + 0.5,
+                    tileSize + 0.5
+                );
+
+            });
+
+            ctx.globalAlpha = 1;
+
+            if (elapsed < 3900) {
+
+                requestAnimationFrame(draw);
+
+            } else {
+
+                // Показуємо повне фото
+
+                ctx.clearRect(0, 0, width, height);
+                ctx.drawImage(photo, 0, 0, width, height);
+
+                showLoveText();
+
+            }
+
+        }
+
+        requestAnimationFrame(draw);
+
+    };
+
+    photo.onerror = function() {
+
+        alert("Не знайдено nastya.webp! Перевір назву фотографії.");
+
+    };
+
+}
+
+
+// ПОЯВА НАПИСУ ПІСЛЯ ФОТО
+
+function showLoveText() {
+
+    setTimeout(() => {
+
+        document.getElementById("loveText")
+            .classList.add("show");
+
+    }, 400);
+
+    setTimeout(() => {
+
+        document.getElementById("nextButton")
+            .classList.add("show");
+
+    }, 2200);
+
+}
+
+
+// ENTER ДЛЯ ВВЕДЕННЯ СЛОВА
+
+document.getElementById("answer").addEventListener(
+    "keydown",
+    function(event) {
+
+        if (event.key === "Enter") {
+            checkAnswer();
+        }
+
+    }
+);
+
+
+// ПЛАВАЮЧІ СЕРДЕЧКА
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.textContent = "♥";
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 25) + "px";
+
+    heart.style.animationDuration =
+        (6 + Math.random() * 6) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 12000);
+
+}
+
+setInterval(createHeart, 600);
+
+</script>
+
+</body>
+</html>
