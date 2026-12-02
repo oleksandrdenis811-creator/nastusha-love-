@@ -92,6 +92,11 @@ button:hover {
     transform: scale(1.06);
 }
 
+.backButton {
+    background: linear-gradient(45deg, #542078, #a044c4);
+    box-shadow: 0 0 15px #9c39d5;
+}
+
 #error {
     color: #ff9bcf;
     margin-top: 15px;
@@ -142,8 +147,6 @@ button:hover {
     50% { transform: scale(1.2); }
 }
 
-/* Сердечка на фоні */
-
 .heart {
     position: fixed;
     bottom: -30px;
@@ -160,8 +163,6 @@ button:hover {
         opacity: 0;
     }
 }
-
-/* Контент поверх анімацій */
 
 .page > * {
     position: relative;
@@ -254,6 +255,10 @@ button:hover {
         І ще дещо для тебе →
     </button>
 
+    <button class="backButton" onclick="goToPage(2)">
+        ← Назад до фото
+    </button>
+
 </section>
 
 
@@ -279,6 +284,10 @@ button:hover {
         З любов'ю, від мене ❤️
     </h2>
 
+    <button class="backButton" onclick="goToPage(3)">
+        ← Назад до тексту
+    </button>
+
 </section>
 
 
@@ -287,6 +296,9 @@ button:hover {
 // ПЕРЕХІД МІЖ СТОРІНКАМИ
 
 function goToPage(number) {
+
+    // Забороняємо повернення до введення слова
+    if (number === 1) return;
 
     document.querySelectorAll(".page").forEach(page => {
         page.classList.remove("active");
@@ -300,6 +312,8 @@ function goToPage(number) {
 
 
 // ПЕРЕВІРКА СЛОВА
+
+let photoStarted = false;
 
 function checkAnswer() {
 
@@ -315,7 +329,10 @@ function checkAnswer() {
 
         goToPage(2);
 
-        startPhotoAnimation();
+        if (!photoStarted) {
+            photoStarted = true;
+            startPhotoAnimation();
+        }
 
     } else {
 
@@ -370,8 +387,6 @@ function startPhotoAnimation() {
 
         }
 
-        // Перемішуємо квадратики
-
         tiles.sort(() => Math.random() - 0.5);
 
         const start = performance.now();
@@ -389,8 +404,6 @@ function startPhotoAnimation() {
                     0,
                     Math.min(1, (elapsed - tile.delay) / duration)
                 );
-
-                // Плавний рух квадратиків
 
                 const ease = 1 - Math.pow(1 - progress, 3);
 
@@ -437,8 +450,6 @@ function startPhotoAnimation() {
                 requestAnimationFrame(draw);
 
             } else {
-
-                // Показуємо повне фото
 
                 ctx.clearRect(0, 0, width, height);
                 ctx.drawImage(photo, 0, 0, width, height);
